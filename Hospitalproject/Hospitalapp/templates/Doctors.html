@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctors - SIMS Hospital{% endblock %}
+
+{% block content %}
+<h5 class="text-center">Doctors</h5>
+<hr>
+
+<div class="container">
+    <div class="row justify-content-center">
+        {% for d in doctors %}
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card h-100">
+                {% if d.doc_image %}
+                <img src="{{ d.doc_image.url }}" class="card-img-top" alt="{{ d.doc_name }}">
+                {% endif %}
+                <div class="card-body text-center">
+                    <h5 class="card-title">Dr. {{ d.doc_name }}</h5>
+                    <p class="card-text">{{ d.doc_spec }}</p>
+                    <h6>{{ d.department.dep_name }}</h6>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
